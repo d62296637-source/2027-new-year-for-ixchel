@@ -29,6 +29,22 @@
     .wish-name { font-family: "Great Vibes", cursive; font-size: clamp(3.2rem, 12vw, 7rem); line-height: 1; background: linear-gradient(135deg,#fff 20%,#ffd96a 55%,#fff0ba 80%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 12px rgba(255,210,110,.45)); }
     .wish-text { font-family: "Cinzel", serif; margin-top: 14px; color: #dfe7ff; letter-spacing: 2px; font-size: clamp(.75rem, 2vw, 1rem); }
     .sound-button { position: fixed; right: 16px; bottom: 16px; z-index: 20; pointer-events: auto; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,215,130,.5); background: rgba(8,12,28,.75); color: #ffe8a3; cursor: pointer; font-size: 16px; backdrop-filter: blur(8px); }
+    .letter-button { pointer-events: auto; margin-top: 22px; background: rgba(10,14,30,.72); color: #ffe8a3; border: 1px solid rgba(255,215,130,.55); border-radius: 999px; padding: 11px 20px; font-family: "Cinzel", serif; font-size: .82rem; letter-spacing: 1px; cursor: pointer; box-shadow: 0 0 18px rgba(255,200,90,.14); backdrop-filter: blur(8px); }
+    #letter-modal { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 18px; background: rgba(2,3,10,.82); backdrop-filter: blur(12px); opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility .45s ease; }
+    #letter-modal.open { opacity: 1; visibility: visible; }
+    .letter-card { width: min(620px, 100%); max-height: calc(100vh - 36px); overflow-y: auto; background: linear-gradient(145deg, rgba(20,22,38,.98), rgba(8,10,22,.98)); border: 1px solid rgba(255,215,130,.42); border-radius: 22px; padding: 28px clamp(22px, 6vw, 48px); color: #edf0fb; box-shadow: 0 18px 70px rgba(0,0,0,.55), 0 0 35px rgba(255,200,90,.10); }
+    .letter-card h2 { font-family: "Great Vibes", cursive; font-size: clamp(2.5rem, 8vw, 4.2rem); font-weight: 400; line-height: 1; text-align: center; color: #ffe8a3; margin-bottom: 22px; }
+    .letter-card p { font-size: clamp(.88rem, 2.5vw, 1rem); line-height: 1.72; margin-bottom: 15px; }
+    .letter-close { display: block; margin: 22px auto 0; }
+    #youtube-player { position: fixed; width: 1px; height: 1px; left: -10px; bottom: -10px; opacity: .01; pointer-events: none; }
+    .letter-button { pointer-events: auto; margin-top: 22px; background: rgba(10,14,30,.72); color: #ffe8a3; border: 1px solid rgba(255,215,130,.55); border-radius: 999px; padding: 11px 20px; font-family: "Cinzel", serif; font-size: .82rem; letter-spacing: 1px; cursor: pointer; box-shadow: 0 0 18px rgba(255,200,90,.14); backdrop-filter: blur(8px); }
+    #letter-modal { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 18px; background: rgba(2,3,10,.82); backdrop-filter: blur(12px); opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility .45s ease; }
+    #letter-modal.open { opacity: 1; visibility: visible; }
+    .letter-card { width: min(620px, 100%); max-height: calc(100vh - 36px); overflow-y: auto; background: linear-gradient(145deg, rgba(20,22,38,.98), rgba(8,10,22,.98)); border: 1px solid rgba(255,215,130,.42); border-radius: 22px; padding: 28px clamp(22px, 6vw, 48px); color: #edf0fb; box-shadow: 0 18px 70px rgba(0,0,0,.55), 0 0 35px rgba(255,200,90,.10); }
+    .letter-card h2 { font-family: "Great Vibes", cursive; font-size: clamp(2.5rem, 8vw, 4.2rem); font-weight: 400; line-height: 1; text-align: center; color: #ffe8a3; margin-bottom: 22px; }
+    .letter-card p { font-size: clamp(.88rem, 2.5vw, 1rem); line-height: 1.72; margin-bottom: 15px; }
+    .letter-close { display: block; margin: 22px auto 0; pointer-events: auto; }
+    #youtube-player { position: fixed; width: 1px; height: 1px; left: -10px; bottom: -10px; opacity: .01; pointer-events: none; }
   </style>
 </head>
 <body>
@@ -48,9 +64,26 @@
     <div class="wish">
       <div class="wish-name">Ixchel</div>
       <p class="wish-text">Que tus sueños brillen más que las estrellas</p>
+      <button class="letter-button" id="letter-button" type="button">Abrir carta</button>
     </div>
   </div>
   <button class="sound-button" id="sound-button" aria-label="Controlar música">♪</button>
+  <div id="youtube-player"></div>
+  <div id="letter-modal" role="dialog" aria-modal="true" aria-labelledby="letter-title">
+    <article class="letter-card">
+      <h2 id="letter-title">Para Ixchel</h2>
+      <p>Querida Ixchel,</p>
+      <p>No quiero terminar el año sin recordarte lo mucho que me alegra tenerte en mi vida. ❤️</p>
+      <p>Gracias por cada momento compartido y por todas esas pequeñas cosas que hicieron especiales mis días. Gracias por tu amistad, por las risas, las conversaciones y por cada recuerdo que de alguna manera se quedará guardado en mi corazón.</p>
+      <p>No sé qué nos traerá el próximo año, pero si Dios lo permite, espero seguir compartiendo muchos momentos contigo, seguir estudiando juntos, aprendiendo, riéndonos y creando nuevas historias que algún día recordaremos con una sonrisa.</p>
+      <p>Espero que este nuevo año nos encuentre con más sueños por cumplir, nuevas metas y muchas razones para seguir adelante. Y aunque no sabemos qué nos espera más adelante, deseo de corazón que la vida nos permita seguir coincidiendo y que nuestra amistad siga creciendo.</p>
+      <p>Quizás el próximo año las cosas cambien, tengamos nuevos caminos y diferentes responsabilidades, pero quiero que sepas que me alegra mucho haberte conocido y que eres una persona muy especial para mí.</p>
+      <p>Gracias por formar parte de este año. Te deseo lo mejor del mundo, que Dios te cuide, te bendiga y te ayude a cumplir cada uno de tus sueños.</p>
+      <p>Feliz Año Nuevo, Ixchel. ❤️</p>
+      <p>Y ojalá que el próximo año todavía nos queden muchísimas historias por vivir y momentos por compartir. 🥹❤️</p>
+      <button class="btn-gold letter-close" id="letter-close" type="button">Cerrar carta</button>
+    </article>
+  </div>
 
   <script>
     const intro = document.getElementById("intro-screen");
@@ -58,7 +91,11 @@
     const soundButton = document.getElementById("sound-button");
     const countdown = document.getElementById("countdown");
     const universeUi = document.getElementById("universe-ui");
-    let audioContext, masterGain, musicTimer, muted = false;
+    const letterButton = document.getElementById("letter-button");
+    const letterModal = document.getElementById("letter-modal");
+    const letterClose = document.getElementById("letter-close");
+    let youtubePlayer = null;
+    let muted = false;
 
     function updateCountdown() {
       const now = new Date();
@@ -75,30 +112,18 @@
     setInterval(updateCountdown, 1000);
 
     function startMusic() {
-      if (audioContext) {
-        if (audioContext.state === "suspended") audioContext.resume();
+      if (youtubePlayer) {
+        if (muted) youtubePlayer.mute();
+        else youtubePlayer.unMute();
+        youtubePlayer.playVideo();
         return;
       }
-      audioContext = new (window.AudioContext || window.webkitAudioContext)();
-      masterGain = audioContext.createGain();
-      masterGain.gain.value = .09;
-      masterGain.connect(audioContext.destination);
-      const notes = [261.63,329.63,392,523.25,392,329.63,293.66,349.23,440,587.33,440,349.23];
-      let index = 0;
-      function playNote() {
-        if (!audioContext || muted) { musicTimer = setTimeout(playNote, 500); return; }
-        const osc = audioContext.createOscillator();
-        const gain = audioContext.createGain();
-        osc.type = "sine";
-        osc.frequency.value = notes[index++ % notes.length];
-        gain.gain.setValueAtTime(0, audioContext.currentTime);
-        gain.gain.linearRampToValueAtTime(.55, audioContext.currentTime + .04);
-        gain.gain.exponentialRampToValueAtTime(.001, audioContext.currentTime + 1.5);
-        osc.connect(gain); gain.connect(masterGain);
-        osc.start(); osc.stop(audioContext.currentTime + 1.6);
-        musicTimer = setTimeout(playNote, 650);
-      }
-      playNote();
+      youtubePlayer = document.createElement("iframe");
+      youtubePlayer.id = "youtube-iframe";
+      youtubePlayer.src = "https://www.youtube-nocookie.com/embed/pIiJPEKdqFc?autoplay=1&loop=1&playlist=pIiJPEKdqFc&controls=0&mute=0&playsinline=1";
+      youtubePlayer.allow = "autoplay; encrypted-media";
+      youtubePlayer.title = "Música de Año Nuevo";
+      document.getElementById("youtube-player").appendChild(youtubePlayer);
     }
 
     enterButton.addEventListener("click", () => {
@@ -109,10 +134,22 @@
     });
 
     soundButton.addEventListener("click", () => {
-      if (!audioContext) startMusic();
       muted = !muted;
-      if (masterGain) masterGain.gain.setTargetAtTime(muted ? 0 : .09, audioContext.currentTime, .08);
+      if (muted && youtubePlayer) {
+        youtubePlayer.src = youtubePlayer.src.replace(/mute=\d/, "mute=1");
+        youtubePlayer.src = youtubePlayer.src.replace("mute=0", "mute=1");
+      } else if (youtubePlayer) {
+        youtubePlayer.src = youtubePlayer.src.replace("mute=1", "mute=0");
+      } else {
+        startMusic();
+      }
       soundButton.textContent = muted ? "×" : "♪";
+    });
+
+    letterButton.addEventListener("click", () => letterModal.classList.add("open"));
+    letterClose.addEventListener("click", () => letterModal.classList.remove("open"));
+    letterModal.addEventListener("click", event => {
+      if (event.target === letterModal) letterModal.classList.remove("open");
     });
 
     const canvas = document.getElementById("universe-canvas");
